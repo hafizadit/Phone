@@ -1,114 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <title>Beveridge Story</title>
+<!-- Gaya: styles/flat-editorial/STYLE.md (varian gelap, seperti slide kutipan 6/9) -->
 <style>
-  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-400.woff2) format("woff2"); font-style: normal; }
-  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-400-italic.woff2) format("woff2"); font-style: italic; }
-  @font-face { font-family: "Plex Mono"; src: url(fonts/IBMPlexMono-400.woff2) format("woff2"); font-weight: 400; }
-  @font-face { font-family: "Plex Mono"; src: url(fonts/IBMPlexMono-500.woff2) format("woff2"); font-weight: 500; }
-
+  @font-face {
+    font-family: "Inter";
+    src: url(../../styles/flat-editorial/fonts/Inter-var.woff2) format("woff2");
+    font-weight: 100 900;
+  }
   :root {
-    --ink: #14120f;
-    --paper: #ede5d3;
-    --dim: #a89f8c;
-    --accent: #e2583c;
+    --bg: #1e1e1e;
+    --card: #2a2a2a;
+    --text: #ffffff;
+    --muted: #b9b9b9;
+    --faint: #7c7c7c;
+    --coral: #e0625a;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #000; }
 
   .story {
     position: relative;
-    width: 1080px; height: 1920px;
-    overflow: hidden;
-    background:
-      radial-gradient(120% 70% at 50% 108%, rgba(226, 88, 60, .20), transparent 60%),
-      radial-gradient(90% 50% at 0% 0%, rgba(237, 229, 211, .06), transparent 70%),
-      var(--ink);
-    color: var(--paper);
-    font-family: "Instrument Serif", serif;
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
   }
-  /* paper grain */
-  .story::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    opacity: .16; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-
   .inner {
-    position: absolute;
-    left: 96px; right: 96px;
-    top: 250px; bottom: 340px;   /* IG story safe zone */
-    display: flex; flex-direction: column;
+    position: absolute; left: 80px; right: 80px;
+    top: 250px; bottom: 340px;          /* zona aman IG story */
+    display: flex; flex-direction: column; justify-content: center;
   }
 
-  .kicker {
-    font-family: "Plex Mono", monospace;
-    font-size: 22px; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--dim);
-    display: flex; align-items: center; gap: 22px;
+  .tag {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--coral); color: #fff;
+    font-size: 27px; font-weight: 500; letter-spacing: -.01em;
+    padding: 14px 28px; border-radius: 999px;
   }
-  .kicker b { color: var(--accent); font-weight: 500; }
-  .kicker .rule { flex: 1; height: 1px; background: rgba(237, 229, 211, .25); }
-
-  .mark {
-    margin-top: 96px;
-    font-size: 260px; line-height: .6; height: 60px;
-    color: var(--accent);
-  }
+  .tag::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
 
   .lead {
-    margin-top: 40px;
-    font-style: italic;
-    font-size: 70px; line-height: 1.08; letter-spacing: -.01em;
+    margin-top: 64px;
+    font-size: 44px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em;
+    color: var(--muted);
   }
-  .body {
-    margin-top: 38px;
-    font-style: italic;
-    font-size: 47px; line-height: 1.24;
-    color: var(--dim);
-    max-width: 860px;
-  }
-  .body em {
-    font-style: normal; color: var(--paper);
-    text-decoration: underline; text-decoration-color: var(--accent);
-    text-decoration-thickness: 3px; text-underline-offset: 8px;
-  }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .lead .hl { color: var(--coral); font-weight: 600; }
 
   .hero {
-    margin-top: auto;
-    font-size: 168px; line-height: .9; letter-spacing: -.025em;
+    margin-top: 64px;
+    font-size: 136px; font-weight: 700; line-height: .98; letter-spacing: -.055em;
   }
-  .hero span { color: var(--accent); font-style: italic; }
+  .hero span { color: var(--coral); }
 
-  .attrib {
+  .author {
     margin-top: 56px;
-    display: flex; align-items: baseline; justify-content: space-between;
-    border-top: 1px solid rgba(237, 229, 211, .25);
-    padding-top: 28px;
-    font-family: "Plex Mono", monospace;
+    display: flex; align-items: center; gap: 24px;
   }
-  .attrib .name { font-size: 28px; font-weight: 500; letter-spacing: .04em; }
-  .attrib .years { font-size: 22px; color: var(--dim); letter-spacing: .12em; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--coral); color: #fff;
+    display: grid; place-items: center;
+    font-size: 32px; font-weight: 700; letter-spacing: -.03em;
+  }
+  .author .name { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
+  .author .role { font-size: 26px; color: var(--muted); margin-top: 4px; letter-spacing: -.01em; }
+
+  .card {
+    margin-top: 64px;
+    background: var(--card); border-radius: 36px;
+    padding: 40px 44px 44px;
+  }
+  .card .label { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+  .card .sub { font-size: 24px; color: var(--muted); margin-top: 6px; }
+  .giants { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .giants span {
+    font-size: 28px; font-weight: 500; letter-spacing: -.01em;
+    padding: 12px 26px; border-radius: 999px;
+    background: #3a3a3a; color: var(--faint);
+  }
+  .giants span.on { background: var(--coral); color: #fff; }
 </style>
 </head>
 <body>
   <div class="story">
     <div class="inner">
-      <div class="kicker"><b>Ch. 3</b><span>Liberalism Without Social Contract</span><i class="rule"></i></div>
+      <div class="tag">Bab 3 · Liberalism Without Social Contract</div>
 
-      <div class="mark">&ldquo;</div>
+      <p class="lead">“<strong>Liberty means more than freedom from the arbitrary power of Governments.</strong> It means freedom from economic servitude to <span class="hl">Want</span> and <span class="hl">Squalor</span> and other social evils; it means freedom from arbitrary power in any form.</p>
 
-      <p class="lead">Liberty means more than freedom from the arbitrary power of Governments.</p>
+      <p class="hero">A starving man<br>is <span>not free.”</span></p>
 
-      <p class="body">It means freedom from economic servitude to <em>Want</em> and <em>Squalor</em> and other social evils; it means freedom from arbitrary power in any form.</p>
+      <div class="author">
+        <div class="avatar">WB</div>
+        <div>
+          <div class="name">William Beveridge</div>
+          <div class="role">Arsitek negara kesejahteraan Inggris</div>
+        </div>
+      </div>
 
-      <p class="hero">A starving man is <span>not free.</span></p>
-
-      <div class="attrib">
-        <span class="name">&mdash; William Beveridge</span>
-        <span class="years">1879&ndash;1963</span>
+      <div class="card">
+        <div class="label">“Lima Raksasa” dalam Laporan Beveridge, 1942</div>
+        <div class="sub">Dua di antaranya ia sebut di kutipan ini.</div>
+        <div class="giants">
+          <span class="on">Want</span><span>Disease</span><span>Ignorance</span><span class="on">Squalor</span><span>Idleness</span>
+        </div>
       </div>
     </div>
   </div>
