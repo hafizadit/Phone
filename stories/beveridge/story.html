@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8">
 <title>Beveridge Story</title>
-<!-- Gaya: styles/flat-editorial/STYLE.md (varian gelap, seperti slide kutipan 6/9) -->
+<!-- Gaya: styles/flat-editorial/STYLE.md. Tiap .story dirender jadi satu PNG. -->
 <style>
   @font-face {
     font-family: "Inter";
     src: url(../../styles/flat-editorial/fonts/Inter-var.woff2) format("woff2");
     font-weight: 100 900;
   }
-  :root {
-    --bg: #1e1e1e;
-    --card: #2a2a2a;
-    --text: #ffffff;
-    --muted: #b9b9b9;
-    --faint: #7c7c7c;
-    --coral: #e0625a;
-  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #000; }
+
+  /* tema mengikuti slide kuning (3/9) dan ungu (4/9) */
+  .yellow {
+    --bg: #f2cb66; --text: #1a1a1a; --muted: rgba(26, 26, 26, .62);
+    --mark: #1a1a1a; --mark-text: #f2cb66;
+    --card: #ffffff; --pill: #f2efe6; --pill-text: #9a9488;
+  }
+  .purple {
+    --bg: #7f6cc4; --text: #ffffff; --muted: rgba(255, 255, 255, .72);
+    --mark: #e0625a; --mark-text: #ffffff;
+    --card: #ffffff; --pill: #eeebf7; --pill-text: #a197cc;
+  }
 
   .story {
     position: relative;
     width: 1080px; height: 1920px; overflow: hidden;
     background: var(--bg); color: var(--text);
     font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
   }
   .inner {
@@ -35,83 +38,85 @@
     display: flex; flex-direction: column; justify-content: center;
   }
 
-  .tag {
-    align-self: flex-start;
-    display: inline-flex; align-items: center; gap: 14px;
-    background: var(--coral); color: #fff;
-    font-size: 27px; font-weight: 500; letter-spacing: -.01em;
-    padding: 14px 28px; border-radius: 999px;
-  }
-  .tag::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
-
   .lead {
-    margin-top: 64px;
-    font-size: 44px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em;
+    font-size: 46px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em;
     color: var(--muted);
   }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .lead .hl { color: var(--coral); font-weight: 600; }
+  .lead strong { color: var(--text); font-weight: 650; }
+  .lead .hl {
+    color: var(--text); font-weight: 700;
+    text-decoration: underline; text-decoration-color: var(--mark);
+    text-decoration-thickness: 5px; text-underline-offset: 9px;
+  }
 
   .hero {
-    margin-top: 64px;
-    font-size: 136px; font-weight: 700; line-height: .98; letter-spacing: -.055em;
+    margin-top: 72px;
+    font-size: 136px; font-weight: 700; line-height: 1.04; letter-spacing: -.055em;
   }
-  .hero span { color: var(--coral); }
+  .hero span {
+    display: inline-block;
+    background: var(--mark); color: var(--mark-text);
+    padding: 0 26px 14px 22px; margin-left: -4px;
+    border-radius: 34px;
+  }
 
-  .author {
-    margin-top: 56px;
-    display: flex; align-items: center; gap: 24px;
-  }
+  .author { margin-top: 64px; display: flex; align-items: center; gap: 24px; }
   .avatar {
     width: 84px; height: 84px; border-radius: 50%;
-    background: var(--coral); color: #fff;
+    background: var(--mark); color: var(--mark-text);
     display: grid; place-items: center;
     font-size: 32px; font-weight: 700; letter-spacing: -.03em;
   }
-  .author .name { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
+  .author .name { font-size: 34px; font-weight: 650; letter-spacing: -.02em; }
   .author .role { font-size: 26px; color: var(--muted); margin-top: 4px; letter-spacing: -.01em; }
 
   .card {
     margin-top: 64px;
-    background: var(--card); border-radius: 36px;
-    padding: 40px 44px 44px;
+    background: var(--card); color: #1a1a1a;
+    border-radius: 36px; padding: 40px 44px 44px;
   }
-  .card .label { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
-  .card .sub { font-size: 24px; color: var(--muted); margin-top: 6px; }
+  .card .label { font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+  .card .sub { font-size: 24px; color: #6b6b6b; margin-top: 6px; }
   .giants { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
   .giants span {
     font-size: 28px; font-weight: 500; letter-spacing: -.01em;
     padding: 12px 26px; border-radius: 999px;
-    background: #3a3a3a; color: var(--faint);
+    background: var(--pill); color: var(--pill-text);
   }
-  .giants span.on { background: var(--coral); color: #fff; }
+  .giants span.on { background: var(--mark); color: var(--mark-text); font-weight: 600; }
 </style>
 </head>
 <body>
-  <div class="story">
-    <div class="inner">
-      <div class="tag">Bab 3 · Liberalism Without Social Contract</div>
+<template id="content">
+  <div class="inner">
+    <p class="lead">“<strong>Liberty means more than freedom from the arbitrary power of Governments.</strong> It means freedom from economic servitude to <span class="hl">Want</span> and <span class="hl">Squalor</span> and other social evils; it means freedom from arbitrary power in any form.</p>
 
-      <p class="lead">“<strong>Liberty means more than freedom from the arbitrary power of Governments.</strong> It means freedom from economic servitude to <span class="hl">Want</span> and <span class="hl">Squalor</span> and other social evils; it means freedom from arbitrary power in any form.</p>
+    <p class="hero">A starving man is <span>not free.”</span></p>
 
-      <p class="hero">A starving man<br>is <span>not free.”</span></p>
-
-      <div class="author">
-        <div class="avatar">WB</div>
-        <div>
-          <div class="name">William Beveridge</div>
-          <div class="role">Arsitek negara kesejahteraan Inggris</div>
-        </div>
+    <div class="author">
+      <div class="avatar">WB</div>
+      <div>
+        <div class="name">William Beveridge</div>
+        <div class="role">Arsitek negara kesejahteraan Inggris</div>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="label">“Lima Raksasa” dalam Laporan Beveridge, 1942</div>
-        <div class="sub">Dua di antaranya ia sebut di kutipan ini.</div>
-        <div class="giants">
-          <span class="on">Want</span><span>Disease</span><span>Ignorance</span><span class="on">Squalor</span><span>Idleness</span>
-        </div>
+    <div class="card">
+      <div class="label">“Lima Raksasa” dalam Laporan Beveridge, 1942</div>
+      <div class="sub">Dua di antaranya ia sebut di kutipan ini.</div>
+      <div class="giants">
+        <span class="on">Want</span><span>Disease</span><span>Ignorance</span><span class="on">Squalor</span><span>Idleness</span>
       </div>
     </div>
   </div>
+</template>
+
+<div class="story yellow" data-name="yellow"></div>
+<div class="story purple" data-name="purple"></div>
+
+<script>
+  const tpl = document.getElementById('content');
+  document.querySelectorAll('.story').forEach(s => s.appendChild(tpl.content.cloneNode(true)));
+</script>
 </body>
 </html>

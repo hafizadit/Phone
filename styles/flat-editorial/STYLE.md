@@ -3,7 +3,8 @@
 Dipelajari dari carousel ringkasan *What Happened to Liberal Democracy?* Bab 6
 (`reference/slide-1.png` … `slide-6.png`). Ini gaya yang disukai pemilik repo.
 Gaya yang **tidak** disukai: serif italik, nuansa "buku antik", tekstur grain,
-gradien/glow, label monospace huruf kapital renggang.
+gradien/glow, label monospace huruf kapital renggang,
+label bab/buku ("Bab 3 · …") di story kutipan — biarkan kutipannya berdiri sendiri.
 
 ## Prinsip
 - **Datar dan bersih.** Satu warna latar solid per slide, tanpa gradien, tanpa tekstur.
@@ -48,4 +49,7 @@ Kutipan memakai tanda kutip lengkung (“ ”) yang ikut berwarna seperti kata d
 ## Format
 - Carousel 1080 × 1350 (4:5). Story 1080 × 1920 — konten di antara y=250 dan y=1580
   (zona aman), boleh dipusatkan vertikal.
-- Contoh story: `stories/beveridge/story.html` (render: `node render.js`).
+- Contoh story: `stories/beveridge/story.html`, dua tema (kuning, ungu) dari satu isi;
+  render: `node render.js` → `story-<tema>.png`.
+- Di latar kuning/ungu, aksen koral kurang kontras untuk teks: sorot kata kunci dengan
+  **blok** (hitam di kuning, koral di ungu) berteks terang, bukan warna teks.
