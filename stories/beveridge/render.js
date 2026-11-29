@@ -12,7 +12,7 @@ const path = require('path');
   const stories = await page.$$('.story');
   for (const [i, el] of stories.entries()) {
     const name = (await el.getAttribute('data-name')) || String(i + 1);
-    const out = `${base}-${name}.png`;
+    const out = stories.length > 1 ? `${base}-${name}.png` : `${base}.png`;
     await el.screenshot({ path: out });
     console.log(out);
   }

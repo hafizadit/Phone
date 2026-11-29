@@ -49,7 +49,8 @@ Kutipan memakai tanda kutip lengkung (“ ”) yang ikut berwarna seperti kata d
 ## Format
 - Carousel 1080 × 1350 (4:5). Story 1080 × 1920 — konten di antara y=250 dan y=1580
   (zona aman), boleh dipusatkan vertikal.
-- Contoh story: `stories/beveridge/story.html`, dua tema (kuning, ungu) dari satu isi;
-  render: `node render.js` → `story-<tema>.png`.
+- Contoh story: `stories/beveridge/story.html` (render: `node render.js`). Untuk story kutipan
+  pemilik repo memilih **latar gelap** dan isi minimal: kutipan + nama tokoh saja, tanpa tag
+  bab dan tanpa kartu info tambahan di bawah.
 - Di latar kuning/ungu, aksen koral kurang kontras untuk teks: sorot kata kunci dengan
   **blok** (hitam di kuning, koral di ungu) berteks terang, bukan warna teks.
