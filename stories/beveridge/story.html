@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beveridge Story</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-400.woff2) format("woff2"); font-style: normal; }
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-400-italic.woff2) format("woff2"); font-style: italic; }
+  @font-face { font-family: "Plex Mono"; src: url(fonts/IBMPlexMono-400.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Plex Mono"; src: url(fonts/IBMPlexMono-500.woff2) format("woff2"); font-weight: 500; }
+
+  :root {
+    --ink: #14120f;
+    --paper: #ede5d3;
+    --dim: #a89f8c;
+    --accent: #e2583c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; }
+
+  .story {
+    position: relative;
+    width: 1080px; height: 1920px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 70% at 50% 108%, rgba(226, 88, 60, .20), transparent 60%),
+      radial-gradient(90% 50% at 0% 0%, rgba(237, 229, 211, .06), transparent 70%),
+      var(--ink);
+    color: var(--paper);
+    font-family: "Instrument Serif", serif;
+  }
+  /* paper grain */
+  .story::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    opacity: .16; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .inner {
+    position: absolute;
+    left: 96px; right: 96px;
+    top: 250px; bottom: 340px;   /* IG story safe zone */
+    display: flex; flex-direction: column;
+  }
+
+  .kicker {
+    font-family: "Plex Mono", monospace;
+    font-size: 22px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--dim);
+    display: flex; align-items: center; gap: 22px;
+  }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  .kicker .rule { flex: 1; height: 1px; background: rgba(237, 229, 211, .25); }
+
+  .mark {
+    margin-top: 96px;
+    font-size: 260px; line-height: .6; height: 60px;
+    color: var(--accent);
+  }
+
+  .lead {
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 70px; line-height: 1.08; letter-spacing: -.01em;
+  }
+  .body {
+    margin-top: 38px;
+    font-style: italic;
+    font-size: 47px; line-height: 1.24;
+    color: var(--dim);
+    max-width: 860px;
+  }
+  .body em {
+    font-style: normal; color: var(--paper);
+    text-decoration: underline; text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px; text-underline-offset: 8px;
+  }
+
+  .hero {
+    margin-top: auto;
+    font-size: 168px; line-height: .9; letter-spacing: -.025em;
+  }
+  .hero span { color: var(--accent); font-style: italic; }
+
+  .attrib {
+    margin-top: 56px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-top: 1px solid rgba(237, 229, 211, .25);
+    padding-top: 28px;
+    font-family: "Plex Mono", monospace;
+  }
+  .attrib .name { font-size: 28px; font-weight: 500; letter-spacing: .04em; }
+  .attrib .years { font-size: 22px; color: var(--dim); letter-spacing: .12em; }
+</style>
+</head>
+<body>
+  <div class="story">
+    <div class="inner">
+      <div class="kicker"><b>Ch. 3</b><span>Liberalism Without Social Contract</span><i class="rule"></i></div>
+
+      <div class="mark">&ldquo;</div>
+
+      <p class="lead">Liberty means more than freedom from the arbitrary power of Governments.</p>
+
+      <p class="body">It means freedom from economic servitude to <em>Want</em> and <em>Squalor</em> and other social evils; it means freedom from arbitrary power in any form.</p>
+
+      <p class="hero">A starving man is <span>not free.</span></p>
+
+      <div class="attrib">
+        <span class="name">&mdash; William Beveridge</span>
+        <span class="years">1879&ndash;1963</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
