@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Kranzberg Story</title>
+<style>
+  @font-face { font-family: 'Lora'; font-weight: 700; src: url('fonts/Lora-Bold.ttf'); }
+  @font-face { font-family: 'Lora'; font-weight: 500; font-style: italic; src: url('fonts/Lora-MediumItalic.ttf'); }
+  @font-face { font-family: 'Lora'; font-weight: 400; font-style: italic; src: url('fonts/Lora-Italic.ttf'); }
+  html, body { margin: 0; background: #000; }
+  .poster { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #141212; }
+  .poster svg { position: absolute; inset: 0; }
+  .quote {
+    position: absolute; left: 52px; width: 540px; top: 640px;
+    text-align: center; font-family: 'Lora', serif; color: #f4f0e8;
+  }
+  .quote p { margin: 0; font-weight: 700; font-size: 47px; line-height: 1.24; letter-spacing: -0.2px;
+    text-shadow: 0 0 18px rgba(0,0,0,.6); }
+  .quote .by { margin-top: 30px; font-style: italic; font-weight: 500; font-size: 27px; color: rgba(244,240,232,.68); }
+  .credit {
+    position: absolute; left: 64px; top: 1652px; font-family: 'Lora', serif; font-style: italic;
+    font-size: 21px; line-height: 1.3; color: rgba(150,144,138,.62);
+  }
+  .credit span { display: block; padding-left: 34px; }
+</style>
+</head>
+<body>
+<div class="poster">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- gouache: wobbly edges + uneven pigment -->
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="w"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.06" numOctaves="3" seed="9" result="brush"/>
+      <feColorMatrix in="brush" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -0.38" result="shade"/>
+      <feComposite in="shade" in2="w" operator="in" result="shadeIn"/>
+      <feMerge><feMergeNode in="w"/><feMergeNode in="shadeIn"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.18"/>
+    </filter>
+    <filter id="grainDark" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 -0.3"/>
+    </filter>
+    <linearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0.57" stop-color="#fff" stop-opacity="0"/><stop offset="0.7" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="rowFade"><rect width="1080" height="1920" fill="url(#fadeY)"/></mask>
+    <!-- canvas weave -->
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="2" fill="#fff" opacity=".035"/>
+      <rect width="2" height="5" fill="#000" opacity=".22"/>
+    </pattern>
+    <radialGradient id="vignette" cx="0.58" cy="0.58" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0.6" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#8b7a2a" stop-opacity="0.75"/>
+      <stop offset="0.7" stop-color="#8f7d2c" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#a68f33" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#e8c766" stop-opacity=".75"/><stop offset="1" stop-color="#c9a447" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bulbGlow"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".9"/><stop offset=".35" stop-color="#f3c85a" stop-opacity=".35"/><stop offset="1" stop-color="#f3c85a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5f22"/><stop offset=".45" stop-color="#c08a33"/><stop offset=".7" stop-color="#d8a447"/><stop offset="1" stop-color="#9a6a26"/>
+    </linearGradient>
+    <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171b2c"/><stop offset="1" stop-color="#0f111a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floor wash -->
+  <ellipse cx="610" cy="1330" rx="620" ry="380" fill="#1b1414" opacity=".8" filter="url(#glow)"/>
+
+  <!-- swirling cables -->
+  <g mask="url(#rowFade)"><g id="cables" filter="url(#paint)"></g></g>
+
+  <!-- plinth -->
+  <g filter="url(#paint)">
+    <polygon points="360,1232 840,1232 812,1198 388,1198" fill="#1f2438"/>
+    <rect x="360" y="1232" width="480" height="104" fill="url(#plinth)"/>
+    <rect x="360" y="1232" width="480" height="6" fill="#3a4062" opacity=".8"/>
+  </g>
+  <!-- light pool on plinth top -->
+  <ellipse cx="575" cy="1216" rx="190" ry="22" fill="url(#pool)"/>
+  <!-- cast shadow of scale (light from upper right) -->
+  <ellipse cx="520" cy="1220" rx="90" ry="9" fill="#0b0c14" opacity=".55" filter="url(#soft)"/>
+
+  <!-- balance scale -->
+  <g id="scale" filter="url(#paint)">
+    <!-- foot -->
+    <ellipse cx="600" cy="1214" rx="78" ry="13" fill="#7a5320"/>
+    <path d="M538 1212 Q600 1222 662 1212 L645 1186 Q600 1192 555 1186 Z" fill="url(#brass)"/>
+    <path d="M574 1186 Q600 1176 626 1186 L618 1162 L582 1162 Z" fill="#b07c2e"/>
+    <!-- pillar -->
+    <rect x="591" y="915" width="18" height="250" fill="url(#brass)"/>
+    <rect x="586" y="1040" width="28" height="9" rx="3" fill="#c99540"/>
+    <!-- ornament crest -->
+    <path d="M600 900 C578 892 566 872 580 860 C590 852 600 864 592 870" fill="none" stroke="#c48d39" stroke-width="7" stroke-linecap="round"/>
+    <path d="M600 900 C622 892 634 872 620 860 C610 852 600 864 608 870" fill="none" stroke="#c48d39" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="600" cy="852" r="10" fill="#d3a046"/>
+    <circle cx="600" cy="834" r="5" fill="#d3a046"/>
+    <!-- beam arm, tipped left-down -->
+    <g transform="rotate(-9 600 908)">
+      <path d="M420 908 Q600 896 780 908" fill="none" stroke="#c38c37" stroke-width="11" stroke-linecap="round"/>
+      <path d="M420 908 C405 908 400 896 410 891" fill="none" stroke="#c38c37" stroke-width="6" stroke-linecap="round"/>
+      <path d="M780 908 C795 908 800 896 790 891" fill="none" stroke="#c38c37" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <circle cx="600" cy="908" r="13" fill="#d8a447"/>
+    <circle cx="600" cy="908" r="5" fill="#7a5320"/>
+
+    <!-- left pan (heavier) hangs from (422,936) -->
+    <g>
+      <line x1="422" y1="936" x2="422" y2="1104" stroke="#8a6a3a" stroke-width="2.5"/>
+      <line x1="422" y1="936" x2="350" y2="1108" stroke="#b08850" stroke-width="3"/>
+      <line x1="422" y1="936" x2="494" y2="1108" stroke="#b08850" stroke-width="3"/>
+      <circle cx="422" cy="936" r="7" fill="#d8a447"/>
+    </g>
+    <!-- right pan (lighter) hangs from (778,880) -->
+    <g>
+      <line x1="778" y1="880" x2="778" y2="1048" stroke="#8a6a3a" stroke-width="2.5"/>
+      <line x1="778" y1="880" x2="706" y2="1052" stroke="#b08850" stroke-width="3"/>
+      <line x1="778" y1="880" x2="850" y2="1052" stroke="#b08850" stroke-width="3"/>
+      <circle cx="778" cy="880" r="7" fill="#d8a447"/>
+    </g>
+  </g>
+
+  <!-- bulb glow (behind pan rim, above strings) -->
+  <circle cx="422" cy="1066" r="120" fill="url(#bulbGlow)"/>
+  <g filter="url(#paint)">
+    <!-- bulb -->
+    <path d="M404 1096 C404 1084 392 1078 392 1062 A30 30 0 1 1 452 1062 C452 1078 440 1084 440 1096 Z" fill="#f6d77a"/>
+    <path d="M410 1062 A14 14 0 0 1 428 1046" fill="none" stroke="#fff5d0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M416 1090 L416 1074 C410 1066 418 1060 422 1066 C426 1060 434 1066 428 1074 L428 1090" fill="none" stroke="#c98a2a" stroke-width="2.2"/>
+    <rect x="405" y="1094" width="34" height="13" rx="3" fill="#8f8a80"/>
+    <line x1="406" y1="1100" x2="438" y2="1100" stroke="#5f5a52" stroke-width="2"/>
+  </g>
+  <g filter="url(#paint)">
+    <!-- left pan -->
+    <path d="M344 1106 Q422 1162 500 1106 Z" fill="url(#brass)"/>
+    <ellipse cx="422" cy="1106" rx="78" ry="8" fill="#d8a447"/>
+    <!-- right pan -->
+    <path d="M700 1050 Q778 1106 856 1050 Z" fill="url(#brass)"/>
+    <ellipse cx="778" cy="1050" rx="78" ry="8" fill="#c99540"/>
+    <ellipse cx="778" cy="1050" rx="66" ry="5" fill="#7d5622" opacity=".7"/>
+  </g>
+
+  <!-- spotlight from upper right -->
+  <g opacity=".72">
+    <polygon points="842,-80 948,-80 726,1222 448,1212" fill="url(#beam)" filter="url(#soft)" style="mix-blend-mode:screen"/>
+  </g>
+  <ellipse cx="585" cy="1216" rx="150" ry="17" fill="#e9c96a" opacity=".35" filter="url(#soft)"/>
+
+  <!-- dust -->
+  <g fill="#e8e2d6">
+    <circle cx="612" cy="152" r="2.6" opacity=".6"/>
+    <circle cx="232" cy="420" r="3" opacity=".55"/>
+    <circle cx="960" cy="560" r="2" opacity=".4"/>
+    <circle cx="110" cy="980" r="2.2" opacity=".35"/>
+    <circle cx="905" cy="1470" r="2.4" opacity=".4"/>
+    <circle cx="470" cy="1560" r="2" opacity=".35"/>
+    <circle cx="40" cy="1300" r="1.8" opacity=".35"/>
+  </g>
+  <g fill="none" stroke="#e8e2d6" stroke-width="1.4">
+    <circle cx="704" cy="128" r="4" opacity=".45"/>
+    <circle cx="520" cy="1450" r="3.5" opacity=".35"/>
+    <circle cx="988" cy="1260" r="3.5" opacity=".35"/>
+    <circle cx="300" cy="300" r="3" opacity=".3"/>
+  </g>
+
+  <!-- texture -->
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+  <rect width="1080" height="1920" filter="url(#grainDark)" opacity=".55"/>
+  <rect width="1080" height="1920" filter="url(#grain)" opacity=".22"/>
+  <rect width="1080" height="1920" fill="url(#weave)"/>
+</svg>
+
+<div class="quote">
+  <p>technology is neither<br>good nor bad;<br>nor is it neutral.</p>
+  <div class="by">— melvin kranzberg</div>
+</div>
+<div class="credit">Kranzberg's first law<span>Technology &amp; Culture, 1986</span></div>
+</div>
+
+<script>
+// Concentric cable rows sweeping around the plinth, open toward the upper right.
+(() => {
+  const g = document.getElementById('cables');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx0 = 600, cy0 = 1290;
+  const rows = [
+    { rx: 330, ry: 150, a0: -12, a1: 188 },
+    { rx: 440, ry: 215, a0: -14, a1: 196 },
+    { rx: 560, ry: 290, a0: -16, a1: 205 },
+    { rx: 690, ry: 370, a0: -18, a1: 212 },
+    { rx: 830, ry: 455, a0: -20, a1: 218 },
+    { rx: 980, ry: 545, a0: -22, a1: 222 },
+    { rx: 1140, ry: 640, a0: -24, a1: 226 },
+  ];
+  const pathFor = (r, dy, wob) => {
+    const cx = cx0 + (r.rx - 330) * -0.05, cy = cy0 + (r.rx - 330) * 0.06;
+    let d = '';
+    for (let a = r.a0; a <= r.a1; a += 1.5) {
+      const t = a * Math.PI / 180;
+      const w = (Math.sin(a * 0.045 + r.rx) + 0.6 * Math.sin(a * 0.13 + r.ry)) * wob;
+      const x = cx + (r.rx + w) * Math.cos(t);
+      const y = cy + (r.ry + w * 0.5) * Math.sin(t) + dy;
+      d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d;
+  };
+  const add = (d, stroke, width, extra = {}) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', stroke); p.setAttribute('stroke-width', width);
+    p.setAttribute('stroke-linecap', 'round');
+    for (const k in extra) p.setAttribute(k, extra[k]);
+    g.appendChild(p);
+  };
+  rows.forEach((r, i) => {
+    const fade = 0.95 - i * 0.07;
+    const gaps = `${700 + i * 130} ${30 + i * 6} ${420 + i * 90} ${22 + i * 4}`;
+    // soft dark underlay, then a bundle of cables of uneven weight, with breaks
+    add(pathFor(r, 0, 10), '#2e0a0e', 40, { opacity: 0.6 * fade });
+    add(pathFor(r, -9, 11), '#5e1419', 13 - i * 0.6, { opacity: 0.85 * fade, 'stroke-dasharray': gaps });
+    add(pathFor(r, 5, 12), '#4b1015', 10, { opacity: 0.8 * fade, 'stroke-dashoffset': 200, 'stroke-dasharray': gaps });
+    add(pathFor(r, 16, 9), '#3c0c11', 7, { opacity: 0.75 * fade });
+    // rounded bumps along the top edge, like the rhythm of a crowd
+    add(pathFor(r, -14, 11), '#6a181d', 20, { opacity: 0.55 * fade, 'stroke-dasharray': `1 ${34 + i * 3}` });
+    add(pathFor(r, -11, 11), '#8a2427', 3, { opacity: 0.3 * fade, 'stroke-dasharray': '30 70' });
+  });
+})();
+</script>
+</body>
+</html>
